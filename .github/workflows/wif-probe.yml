@@ -1,0 +1,26 @@
+name: oidc-wif-probe-16082
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  probe-p1:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe WIF provider 1 (865717136349/github-actions)
+        run: python3 probe.py projects/865717136349/locations/global/workloadIdentityPools/github-actions/providers/github-actions github-actions@aptos-ci.iam.gserviceaccount.com 865717136349
+
+  probe-p2:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe WIF provider 2 (1007103638181/comparison-testing)
+        run: python3 probe.py projects/1007103638181/locations/global/workloadIdentityPools/comparison-testing/providers/test-provider 1007103638181-compute@developer.gserviceaccount.com 1007103638181
